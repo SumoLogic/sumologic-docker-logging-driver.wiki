@@ -6,6 +6,6 @@ Step by step guide to setup ECS running with sumologic-docker-logging-driver
 
 # Create Task Definition
 Login to the AWS console, and click "EC2 Container Service"
-[[images/ecs/ecs-sevice.png]]
+[[images/ecs/ecs-service.png]]
 
  
