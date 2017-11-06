@@ -87,9 +87,11 @@ $ sudo service docker stop
 $ sudo service docker start
 $ sudo start ecs
 ```
-The instance should be ready to schedule task now. 
+The instance should be ready to schedule task now.
+
 __NOTE :__ Repeat these steps if new instance(s) added into the cluster.
-### Touble Shooting
+
+### Troubleshooting
 ECS agent log
 ```
 $ docker logs -f ecs-agent
