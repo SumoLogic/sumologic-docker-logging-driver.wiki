@@ -7,6 +7,7 @@ Step by step guide to setup ECS running with sumologic-docker-logging-driver
 # Create Task Definition
 Login to the AWS console, and click "EC2 Container Service"
 [[images/ecs/ecs-service.png]]
+<<<<<<< HEAD
 And then click "Task Definitions" on the sidebar and then "Create new Task Definition"
 [[images/ecs/task-def.png]]
 Using "Configure via JSON" since we cannot pick up sumolgoic driver on ECS UI
@@ -40,6 +41,8 @@ Use following json to define your task (This is a sample for just printing on co
 }
 ```
 __NOTE :__ if you see some error about 'CSRF' when saving the task definition, you may need to refresh your browser. It's a known UI bug of ECS.
+=======
+>>>>>>> 9af5c42e20b9cf247eebd44babbaf0c2cfe923b5
 
 # Create ECS Cluster
 Now we can create the cluster running the task. Click the "Clusters" on sidebar and "Create Cluster"
