@@ -1,2 +1,1 @@
-Some guides to help configure sumologic-docker-logging-driver
-
+[[Configure-AWS-ECS-service-with-logging-driver]]
