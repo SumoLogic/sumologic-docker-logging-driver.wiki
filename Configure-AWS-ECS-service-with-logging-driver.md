@@ -57,6 +57,8 @@ The instance requires extra configuration for sending log to sumologic. These st
 ## Add Inbound Rule for SSH
 By default, the Security Group created with cluster do not enable the SSH inbound rule. Finding the security group used by the instace and edit the inbound rule with SSH port.
 [[images/ecs/ssh-rule.png]]
+__NOTE :__ The setting here enable any IP connect to the host with a valid SSH private key. In production environment, you may consider a stricter policy for the security.
+
 ## SSH to instance
 Using your key pair to SSH the instance:
 ```bash
