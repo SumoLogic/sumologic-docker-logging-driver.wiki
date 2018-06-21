@@ -48,7 +48,7 @@ Find the Auto Scaling group used by cluster and right click - "Edit". Then chang
 [[images/Setup-AWS-ECS-to-deliver-logs-to-SumoLogic-with-Launch-Configuration-settings/change-launch-configuration.png]]
 *Figure 3 - Change Launch configuration in Auto Scaling group*
 
-### Step 4 - Terminate all instances and wait new instances launch
+### Step 4 - Terminate all instances and wait new instances launched
 
 Kill and drain all instances running with current configuration and wait auto scaling group launch them again.
 After instances re-launched, you can verify the service is running in "Events":
