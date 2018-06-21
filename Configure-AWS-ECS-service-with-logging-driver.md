@@ -1,5 +1,7 @@
 Step by step guide to setup ECS running with sumologic-docker-logging-driver
 
+__Deprecated: since the ECS support configure "sumologic" logging driver from UI now, please refer to [[Setup-AWS-ECS-to-deliver-logs-to-SumoLogic-with-Launch-Configuration-settings]] for new walk-through__
+
 # Prerequisite
 * an AWS account can deploy the ECS cluster
 * a SumoLogic account with a HTTP source created. In the following paragraphs, will use URL of `https://collectors.sumologic.com/receiver/v1/http/XXXX`, you should replace it with the real URL of your HTTP source
