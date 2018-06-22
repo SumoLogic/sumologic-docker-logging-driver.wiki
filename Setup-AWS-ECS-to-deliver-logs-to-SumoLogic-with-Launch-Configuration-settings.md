@@ -14,12 +14,21 @@ The problem is the latest version of ECS optimized AMI does not include the bina
 ## Fix
 
 - We need pre-install the plugin in AMI with
+
+- We need to add extra script steps in "User Data" of "Launch Configuration" for including correct binaries and settings.
+
+### Step 1 - Prepare customized AMI with plugin installed
+
+- Find latest [ECS optimized AMI](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-optimized_AMI.html) in your region and create a new instance
+- SSH to the instance and install plugin with
+
 ```bash
 docker plugin install store/sumologic/docker-logging-driver:1.0.2 --alias sumologic --grant-all-permissions
 ```
-- We need to add extra script steps in "User Data" of "Launch Configuration" for including correct binaries and settings.
 
-### Step 1 - Find "Launch Configuration" of current ECS cluster
+- Create AMI from the instance
+
+### Step 2 - Find "Launch Configuration" of current ECS cluster
 
 Open the cluster console switch to "ECS Instances" tab, and click "Actions", then "View Cluster Resources":
 
@@ -28,14 +37,21 @@ Open the cluster console switch to "ECS Instances" tab, and click "Actions", the
 
 And in pop-up panel, click the link of "Launch configuration"
 
-### Step 2 - Create a copy of "Launch Configuration" and apply script scripts in "User Data"
+### Step 3 - Create a copy of "Launch Configuration"
 
-Since cannot edit "Launch configuration", we need to create a copy of it and apply the changes:
+Since cannot edit "Launch configuration", we need to create a copy of it and apply following changes:
+
+- Choose the modified AMI
+
+[[images/Setup-AWS-ECS-to-deliver-logs-to-SumoLogic-with-Launch-Configuration-settings/choose-ami.png]]
+*Figure 2 - Copy Launch configuration with modified AMI*
+
+- Append script line into "User Data"
 
 [[images/Setup-AWS-ECS-to-deliver-logs-to-SumoLogic-with-Launch-Configuration-settings/copy-launch-configuration.png]]
-*Figure 2 - Copy Launch configuration*
+*Figure 3 - Copy Launch configuration with extra script line in user data*
 
-Add following lines into "User Data":
+Add following line into "User Data":
 
 ```bash
 echo 'ECS_AVAILABLE_LOGGING_DRIVERS=["json-file","awslogs","sumologic"]' >> /etc/ecs/ecs.config
@@ -43,18 +59,18 @@ echo 'ECS_AVAILABLE_LOGGING_DRIVERS=["json-file","awslogs","sumologic"]' >> /etc
 
 And then save it with a new name.
 
-### Step 3 - Associate "Auto Scaling Group" to new "Launch Configuration"
+### Step 4 - Associate "Auto Scaling Group" to new "Launch Configuration"
 
 Go back to the "View Cluster Resources" in cluster console. And then click the link of "Auto Scaling group".
 Find the Auto Scaling group used by cluster and right click - "Edit". Then change the "Launch configuration" to the one we just created.
 
 [[images/Setup-AWS-ECS-to-deliver-logs-to-SumoLogic-with-Launch-Configuration-settings/change-launch-configuration.png]]
-*Figure 3 - Change Launch configuration in Auto Scaling group*
+*Figure 4 - Change Launch configuration in Auto Scaling group*
 
-### Step 4 - Terminate all instances and wait new instances launched
+### Step 5 - Terminate all instances and wait new instances launched
 
 Kill and drain all instances running with current configuration and wait auto scaling group launch them again.
 After instances re-launched, you can verify the service is running in "Events":
 
 [[images/Setup-AWS-ECS-to-deliver-logs-to-SumoLogic-with-Launch-Configuration-settings/verify-events.png]]
-*Figure 4 - Verify service is running*
+*Figure 5 - Verify service is running*
