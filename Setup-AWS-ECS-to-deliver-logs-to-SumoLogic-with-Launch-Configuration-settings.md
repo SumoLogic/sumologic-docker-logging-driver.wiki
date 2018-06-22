@@ -13,7 +13,11 @@ The problem is the latest version of ECS optimized AMI does not include the bina
 
 ## Fix
 
-We need to add extra script steps in "User Data" of "Launch Configuration" for including correct binaries and settings.
+- We need pre-install the plugin in AMI with
+```bash
+docker plugin install store/sumologic/docker-logging-driver:1.0.2 --alias sumologic --grant-all-permissions
+```
+- We need to add extra script steps in "User Data" of "Launch Configuration" for including correct binaries and settings.
 
 ### Step 1 - Find "Launch Configuration" of current ECS cluster
 
@@ -35,7 +39,6 @@ Add following lines into "User Data":
 
 ```bash
 echo 'ECS_AVAILABLE_LOGGING_DRIVERS=["json-file","awslogs","sumologic"]' >> /etc/ecs/ecs.config
-docker plugin install store/sumologic/docker-logging-driver:1.0.2 --alias sumologic --grant-all-permissions
 ```
 
 And then save it with a new name.
