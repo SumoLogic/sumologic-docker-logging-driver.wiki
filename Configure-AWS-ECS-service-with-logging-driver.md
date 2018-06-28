@@ -68,7 +68,7 @@ $ ssh -i [.pem] ec2-user@XXXX.compute.amazonaws.com
 ```
 ### Install sumologic-docker-logging-driver
 ```bash
-$ docker plugin install store/sumologic/docker-logging-driver:1.0.2 --alias sumologic
+$ docker plugin install store/sumologic/docker-logging-driver:1.0.2 --alias sumologic --grant-all-permissions
 ```
 Instruction: https://github.com/SumoLogic/sumologic-docker-logging-driver; Make sure using sumologic as the alias
 ```bash
